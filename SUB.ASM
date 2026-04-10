@@ -1,0 +1,24 @@
+;16-bit Subtraction
+                OUTPUT 2500AD
+.ORG 2000H
+DATA SEGMENT
+NUM1 DW AAAAH
+NUM2 DW BBBBH
+DIFFERENCE DW 0000H
+BORROW DB 00H
+DATA ENDS
+CODE SEGMENT
+                ASSUME CS:CODE,DS:DATA
+                MOV AX,DATA
+                MOV DS,AX
+                MOV CL,00H
+                MOV AX,NUM1
+                MOV BX,NUM2
+                SUB AX,BX
+                JNC L1
+                INC CL
+L1:             MOV DIFFERENCE,AX
+                MOV BORROW,CL
+CODE ENDS
+END
+
